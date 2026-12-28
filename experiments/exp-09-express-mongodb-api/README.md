@@ -65,4 +65,4 @@ Default local connection string:
 `mongodb://127.0.0.1:27017/studentDB`
 
 ## Author
-`YOUR_NAME`
+Krish Katiyar (CSE-23)

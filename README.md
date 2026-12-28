@@ -3,9 +3,10 @@
 Complete repository for **B. Tech Semester III — FSD Workshop-I (Course Code: 25VA351)** containing all **10 core experiments** and **5 assignments**.
 
 ## Student Details
-- **Name:** `YOUR_NAME`
-- **Roll Number / Section:** `YOUR_ROLL_NO / YOUR_SECTION`
+- **Name:** Krish Katiyar
+- **Section:** CSE-23
 - **Course:** B. Tech (Semester III) — FSD Workshop-I (`25VA351`)
+- **Repository:** https://github.com/krishkatiyar58-ctrl/CSE-23-FSD-Krish-Katiyar
 
 ---
 

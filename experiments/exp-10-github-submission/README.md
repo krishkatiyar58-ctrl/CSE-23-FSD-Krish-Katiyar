@@ -18,7 +18,7 @@ git add .
 git status
 git commit -m "Initial commit: FSD Workshop-I experiments and assignments"
 git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO.git
+git remote add origin https://github.com/krishkatiyar58-ctrl/CSE-23-FSD-Krish-Katiyar.git
 git push -u origin main
 ```
 
