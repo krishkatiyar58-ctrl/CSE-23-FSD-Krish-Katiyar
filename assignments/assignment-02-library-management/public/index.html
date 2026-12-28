@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Library Management System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <h1>Library Management System</h1>
+      <p>Manage your book collection seamlessly with live frontend &amp; Express.js integration.</p>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <section class="card form-card">
+      <h2 id="form-title">Add New Book</h2>
+      <form id="book-form">
+        <input type="hidden" id="book-id" />
+        <label>
+          Book Title
+          <input type="text" id="title" placeholder="e.g., Clean Architecture" required />
+        </label>
+        <label>
+          Author
+          <input type="text" id="author" placeholder="e.g., Robert C. Martin" required />
+        </label>
+        <div class="row">
+          <label>
+            Genre
+            <input type="text" id="genre" placeholder="e.g., Programming" />
+          </label>
+          <label>
+            Year
+            <input type="number" id="year" min="1500" max="2100" placeholder="2024" />
+          </label>
+        </div>
+        <label>
+          Status
+          <select id="status">
+            <option value="Available">Available</option>
+            <option value="Issued">Issued</option>
+          </select>
+        </label>
+        <div class="actions">
+          <button type="submit" class="btn primary" id="submit-btn">Add Book</button>
+          <button type="button" class="btn secondary hidden" id="cancel-btn">Cancel</button>
+        </div>
+      </form>
+      <p id="feedback" class="feedback" role="status"></p>
+    </section>
+
+    <section class="card list-card">
+      <div class="list-header">
+        <h2>Book Collection (<span id="book-count">0</span>)</h2>
+        <input type="search" id="search-input" placeholder="Search by title, author, or genre..." />
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Title</th>
+              <th>Author</th>
+              <th>Genre</th>
+              <th>Year</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="books-tbody">
+            <tr><td colspan="7" class="empty">Loading books...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

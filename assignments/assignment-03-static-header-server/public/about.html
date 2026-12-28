@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About | Static File &amp; Custom Header Server</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 3rem auto; padding: 0 1rem; color: #1e293b; line-height: 1.6; }
+    .card { border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; background: #f8fafc; }
+    code { background: #e2e8f0; padding: 0.15rem 0.35rem; border-radius: 4px; }
+    a { color: #2563eb; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>About This Node.js Server</h1>
+    <p>This HTML page is served directly by Node.js's built-in <code>http.createServer()</code> and <code>fs.readFile()</code> modules.</p>
+    <p>Inspect the HTTP response headers to see <code>Content-Type</code>, <code>Cache-Control</code>, and custom <code>X-*</code> headers.</p>
+    <p>Try visiting <a href="/">/</a> (plain text) or <a href="/info">/info</a> (JSON metadata).</p>
+  </div>
+</body>
+</html>
