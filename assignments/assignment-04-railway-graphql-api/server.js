@@ -46,6 +46,12 @@ function generatePNR() {
   return `PNR${pnrCounter++}`;
 }
 
+function createGraphQLError(message, code) {
+  const err = new GraphQLError(message);
+  err.extensions = { code };
+  return err;
+}
+
 // Enum: SeatClass
 const SeatClassEnum = new GraphQLEnumType({
   name: "SeatClass",
@@ -139,9 +145,7 @@ const RootQueryType = new GraphQLObjectType({
       resolve: (_, { pnr }) => {
         const booking = bookings.find((b) => b.pnr.toUpperCase() === pnr.trim().toUpperCase());
         if (!booking) {
-          throw new GraphQLError(`No booking found for PNR '${pnr}'.`, {
-            extensions: { code: "BOOKING_NOT_FOUND" },
-          });
+          throw createGraphQLError(`No booking found for PNR '${pnr}'.`, "BOOKING_NOT_FOUND");
         }
         return booking;
       },
@@ -163,15 +167,13 @@ const RootMutationType = new GraphQLObjectType({
 
         const train = trains.find((t) => t.id === trainId);
         if (!train) {
-          throw new GraphQLError(`Train with ID '${trainId}' does not exist.`, {
-            extensions: { code: "TRAIN_NOT_FOUND" },
-          });
+          throw createGraphQLError(`Train with ID '${trainId}' does not exist.`, "TRAIN_NOT_FOUND");
         }
 
         if (train.availableSeats <= 0) {
-          throw new GraphQLError(
+          throw createGraphQLError(
             `Booking failed: No seats available on ${train.name} (${train.trainNumber}).`,
-            { extensions: { code: "NO_SEATS_AVAILABLE" } }
+            "NO_SEATS_AVAILABLE"
           );
         }
 
@@ -179,21 +181,17 @@ const RootMutationType = new GraphQLObjectType({
         if (passengerId) {
           passenger = passengers.find((p) => p.id === passengerId);
           if (!passenger) {
-            throw new GraphQLError(`Passenger with ID '${passengerId}' not found.`, {
-              extensions: { code: "PASSENGER_NOT_FOUND" },
-            });
+            throw createGraphQLError(`Passenger with ID '${passengerId}' not found.`, "PASSENGER_NOT_FOUND");
           }
         } else {
           if (!passengerName || passengerAge === undefined || passengerAge === null) {
-            throw new GraphQLError(
+            throw createGraphQLError(
               "Provide either 'passengerId' or both 'passengerName' and 'passengerAge'.",
-              { extensions: { code: "INVALID_PASSENGER_INPUT" } }
+              "INVALID_PASSENGER_INPUT"
             );
           }
           if (passengerAge < 1) {
-            throw new GraphQLError("'passengerAge' must be a positive integer.", {
-              extensions: { code: "INVALID_PASSENGER_AGE" },
-            });
+            throw createGraphQLError("'passengerAge' must be a positive integer.", "INVALID_PASSENGER_AGE");
           }
           passenger = {
             id: `P${passengerCounter++}`,
@@ -224,14 +222,10 @@ const RootMutationType = new GraphQLObjectType({
       resolve: (_, { pnr }) => {
         const booking = bookings.find((b) => b.pnr.toUpperCase() === pnr.trim().toUpperCase());
         if (!booking) {
-          throw new GraphQLError(`Cannot cancel: Booking with PNR '${pnr}' not found.`, {
-            extensions: { code: "BOOKING_NOT_FOUND" },
-          });
+          throw createGraphQLError(`Cannot cancel: Booking with PNR '${pnr}' not found.`, "BOOKING_NOT_FOUND");
         }
         if (booking.status === "CANCELLED") {
-          throw new GraphQLError(`Booking '${booking.pnr}' is already cancelled.`, {
-            extensions: { code: "ALREADY_CANCELLED" },
-          });
+          throw createGraphQLError(`Booking '${booking.pnr}' is already cancelled.`, "ALREADY_CANCELLED");
         }
 
         booking.status = "CANCELLED";
@@ -257,7 +251,7 @@ app.use(
     graphiql: true,
     customFormatErrorFn: (error) => ({
       message: error.message,
-      code: error.originalError?.extensions?.code || "GRAPHQL_ERROR",
+      code: error.extensions?.code || error.originalError?.extensions?.code || "GRAPHQL_ERROR",
       locations: error.locations,
       path: error.path,
     }),
