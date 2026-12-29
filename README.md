@@ -7,6 +7,8 @@ Complete repository for **B. Tech Semester III — FSD Workshop-I (Course Code: 
 - **Section:** CSE-23
 - **Course:** B. Tech (Semester III) — FSD Workshop-I (`25VA351`)
 - **Repository:** https://github.com/krishkatiyar58-ctrl/CSE-23-FSD-Krish-Katiyar
+- **MERN Project Repo:** https://github.com/krishkatiyar58-ctrl/-CSE-23---FSD-Project-link-using-mern
+- **Live Deployed MERN App (Vercel):** https://campus-sms-mern.vercel.app
 
 ---
 
